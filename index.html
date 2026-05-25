@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Ya'lait | Naturellement bon, naturellement sain. 100% naturel.</title>
+<meta name="description" content="Yaourts 100% naturels — Nature, Fraise, Coco. Yaoundé - Mimboman."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%231d4ed8'/><text y='.9em' x='50%25' text-anchor='middle' font-size='60' font-family='Arial' font-weight='900' fill='white'>Y</text></svg>"/>
+
+<!-- SWIPER CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<!-- LEAFLET CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<!-- POLICE LUFGA-STYLE : Plus Jakarta Sans (géométrique, moderne, gratuite) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================
+   RESET & BASE
+============================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;background:#fff;color:#1e293b;
+}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%;height:auto}
+::selection{background:#1d4ed8;color:#fff}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:#1d4ed8;border-radius:3px}
+
+/* ============================
+   ANIMATIONS
+============================ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes pulse2{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.9)}}
+.au{animation:fadeUp .75s ease both}
+.al{animation:fadeLeft .8s ease both}
+.ar{animation:fadeRight .8s ease .15s both}
+.float{animation:floatY 3.5s ease-in-out infinite}
+.blink{animation:blink 2s ease infinite}
+.pulse2{animation:pulse2 2s ease infinite}
+
+/* ============================
+   LAYOUT
+============================ */
+.wrap{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.grid4f{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:2.5rem}
+.tcenter{text-align:center}
+
+/* ============================
+   TYPOGRAPHY helpers
+============================ */
+.label{
+  display:inline-block;font-size:.68rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:#1d4ed8;margin-bottom:.75rem;
+}
+.title{
+  font-size:clamp(1.9rem,4vw,3rem);font-weight:900;
+  color:#0f172a;line-height:1.12;margin-bottom:1rem;
+}
+.subtitle{color:#64748b;font-size:1.05rem;line-height:1.7}
+
+/* ============================
+   BUTTON
+============================ */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 2rem;border-radius:9999px;font-weight:700;
+  font-size:.9rem;cursor:pointer;border:none;transition:all .2s;text-decoration:none;
+}
+.btn-blue{background:#1d4ed8;color:#fff}
+.btn-blue:hover{background:#1e40af;transform:translateY(-2px);box-shadow:0 10px 30px rgba(29,78,216,.25)}
+.btn-outline{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8}
+.btn-outline:hover{background:#eff6ff;box-shadow:0 8px 20px rgba(29,78,216,.15)}
+.btn-wa{background:#16a34a;color:#fff}
+.btn-wa:hover{background:#15803d;transform:translateY(-2px)}
+.btn-brown{background:#78350f;color:#fff}
+.btn-brown:hover{background:#92400e;transform:translateY(-2px)}
+.btn-white{background:#fff;color:#1d4ed8}
+.btn-white:hover{background:#eff6ff;transform:translateY(-2px)}
+
+/* ============================
+   NAV
+============================ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(0,0,0,.06);transition:all .3s;
+}
+#nav.scrolled{background:rgba(255,255,255,.98);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:70px;max-width:1280px;margin:0 auto;padding:0 1.5rem;
+}
+.logo{display:flex;align-items:center;gap:.65rem}
+.logo-circle{
+  width:42px;height:42px;border-radius:50%;background:#1d4ed8;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(29,78,216,.4);outline:2px solid #fff;flex-shrink:0;
+}
+.logo-y{color:#fff;font-weight:900;font-size:1.2rem;font-style:italic}
+.logo-brand{font-size:1.3rem;font-weight:900;color:#1e40af;line-height:1}
+.logo-sub{font-size:.58rem;font-weight:700;color:#3b82f6;letter-spacing:.16em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:.875rem;font-weight:500;color:#475569;transition:color .2s}
+.nav-links a:hover{color:#1d4ed8}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;background:none;border:none}
+.burger span{display:block;width:24px;height:2px;background:#374151;border-radius:2px;transition:all .3s}
+#mob{
+  display:none;position:fixed;top:70px;left:0;right:0;
+  background:#fff;border-bottom:1px solid #e2e8f0;
+  padding:1.25rem 1.5rem;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.1);
+  flex-direction:column;gap:.75rem;
+}
+#mob.open{display:flex}
+#mob a{font-size:1rem;font-weight:500;color:#374151;padding:.5rem 0;border-bottom:1px solid #f1f5f9}
+
+/* ============================
+   HERO
+============================ */
+#hero{
+  padding:8.5rem 0 5rem;
+  background:linear-gradient(135deg,#fff 0%,#eff6ff 45%,#fff 100%);
+  position:relative;overflow:hidden;
+}
+.hero-b1,.hero-b2{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.hero-b1{top:4rem;right:-4rem;width:28rem;height:28rem;background:rgba(147,197,253,.22)}
+.hero-b2{bottom:-3rem;left:-3rem;width:24rem;height:24rem;background:rgba(96,165,250,.1)}
+.hero-dots{
+  position:absolute;inset:0;opacity:.035;pointer-events:none;
+  background-image:radial-gradient(circle,#1d4ed8 1.5px,transparent 1.5px);
+  background-size:30px 30px;
+}
+.hero-img-outer{position:relative}
+.hero-img-glow{position:absolute;inset:-1rem;background:rgba(29,78,216,.07);border-radius:50%;filter:blur(28px)}
+.hero-img{
+  position:relative;border-radius:1.75rem;overflow:hidden;
+  aspect-ratio:1/1;box-shadow:0 24px 60px rgba(29,78,216,.18);
+}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-badge{
+  position:absolute;top:-1.2rem;right:-1.2rem;
+  width:5.5rem;height:5.5rem;border-radius:50%;
+  background:#1d4ed8;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(29,78,216,.4);transform:rotate(12deg);
+}
+.hero-badge-val{font-size:1.1rem;font-weight:900;line-height:1}
+.hero-badge-lbl{font-size:.5rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.star-row{display:flex;gap:2px;margin-bottom:.3rem}
+.star{width:17px;height:17px;fill:#f59e0b}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.375rem 1rem;background:#dbeafe;border:1px solid #bfdbfe;
+  border-radius:9999px;font-size:.78rem;font-weight:600;color:#1e40af;margin-bottom:1.5rem;
+}
+.hero-dot{width:8px;height:8px;background:#1d4ed8;border-radius:50%}
+
+/* ============================
+   STATS PREMIUM FUTURISTE
+============================ */
+#stats {
+  padding: 0;
+  background: #1d4ed8;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grille de points tech en fond */
+#stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Blob lumineux ambient */
+.stats-ambient {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+.stats-ambient-1 {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+  top: -100px; left: -80px;
+}
+.stats-ambient-2 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(56,189,248,0.2) 0%, transparent 70%);
+  bottom: -80px; right: -60px;
+}
+
+/* Ligne horizontale lumineuse */
+.stats-scanline {
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(29,78,216,0.15) 8%,
+    rgba(56,189,248,0.7) 30%,
+    rgba(147,197,253,1) 50%,
+    rgba(56,189,248,0.7) 70%,
+    rgba(29,78,216,0.15) 92%,
+    transparent 100%
+  );
+  transform: translateY(-50%);
+  z-index: 1;
+  box-shadow: 0 0 18px 3px rgba(56,189,248,0.45), 0 0 40px 8px rgba(29,78,216,0.25);
+}
+
+/* Inner container stats */
+.stats-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Chaque bloc stat */
+.stat-block {
+  position: relative;
+  padding: 3.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: default;
+  transition: transform 0.3s ease;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.stat-block:last-child { border-right: none; }
+
+/* Séparateur vertical lumineux */
+.stat-block::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 20%;
+  bottom: 20%;
+  width: 1px;
+  background: linear-gradient(to bottom,
+    transparent,
+    rgba(56,189,248,0.3) 50%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+/* Glow overlay par bloc (activé via JS/GSAP) */
+.stat-glow-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+    rgba(29,78,216,0.18) 0%,
+    rgba(56,189,248,0.08) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+/* Numéro principal — police des grands titres du site */
+.stat-num {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.875rem;
+  position: relative;
+  text-shadow: 0 0 0px rgba(147,197,253,0);
+  transition: text-shadow 0.3s;
+}
+
+/* ── Slot machine 100% NATUREL ── */
+.stat-slot-wrap {
+  height: clamp(3.2rem, 5.5vw, 5.2rem);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.875rem;
+  position: relative;
+  /* masque top/bottom pour effet de fondu */
+  -webkit-mask-image: linear-gradient(to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+}
+
+.stat-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* translateY animé par GSAP pour le défilement */
+  will-change: transform;
+}
+
+.slot-digit {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  height: clamp(3.2rem, 5.5vw, 5.2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 0 0px rgba(147,197,253,0);
+  transition: text-shadow 0.3s;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* Le chiffre final 100% a un glow permanent */
+.slot-final {
+  text-shadow:
+    0 0 28px rgba(147,197,253,1),
+    0 0 60px rgba(56,189,248,0.75),
+    0 0 110px rgba(29,78,216,0.55) !important;
+  color: #fff;
+}
+
+
+/* Sous-titre en capitales espacées */
+.stat-label {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(219,234,254,0.75);
+  line-height: 1.5;
+  transition: color 0.3s;
+}
+
+/* Petite ligne décorative sous le num */
+.stat-deco {
+  width: 28px;
+  height: 2px;
+  background: rgba(56,189,248,0.3);
+  border-radius: 2px;
+  margin: 0.75rem auto 0;
+  transition: all 0.4s;
+}
+
+/* === État ACTIF (classe .active ajoutée par GSAP) === */
+.stat-block.active .stat-glow-overlay { opacity: 1; }
+.stat-block.active .stat-num {
+  text-shadow:
+    0 0 20px rgba(147,197,253,0.8),
+    0 0 45px rgba(56,189,248,0.5),
+    0 0 80px rgba(29,78,216,0.35);
+  color: #fff;
+}
+.stat-block.active .stat-label { color: rgba(147,197,253,0.9); }
+.stat-block.active .stat-deco {
+  background: linear-gradient(90deg, rgba(56,189,248,0.8), rgba(147,197,253,0.9));
+  box-shadow: 0 0 8px rgba(56,189,248,0.7);
+  width: 48px;
+}
+.stat-block.active::after { opacity: 1; }
+
+/* === Bloc NATUREL "toujours actif" (final state) === */
+.stat-block.stat-hero .stat-num {
+  text-shadow:
+    0 0 25px rgba(147,197,253,1),
+    0 0 55px rgba(56,189,248,0.7),
+    0 0 100px rgba(29,78,216,0.5);
+  color: #fff;
+}
+.stat-block.stat-hero .stat-label { color: #93c5fd; letter-spacing: 0.3em; }
+.stat-block.stat-hero .stat-deco {
+  background: linear-gradient(90deg, #38bdf8, #93c5fd, #38bdf8);
+  box-shadow: 0 0 14px rgba(56,189,248,0.9), 0 0 28px rgba(56,189,248,0.4);
+  width: 64px;
+}
+.stat-block.stat-hero .stat-glow-overlay {
+  background: radial-gradient(ellipse at center,
+    rgba(29,78,216,0.28) 0%,
+    rgba(56,189,248,0.14) 50%,
+    transparent 75%
+  );
+  opacity: 1;
+}
+
+@media(max-width:900px){
+  .stats-inner{ grid-template-columns:1fr 1fr; }
+  .stat-block{ padding:2.5rem 1.5rem; border-right:none; border-bottom:1px solid rgba(255,255,255,0.12); }
+  .stat-block:nth-child(odd){ border-right:1px solid rgba(255,255,255,0.12); }
+  .stat-block:nth-last-child(-n+2){ border-bottom:none; }
+}
+@media(max-width:600px){
+  .stats-inner{ grid-template-columns:1fr 1fr; }
+  .stat-num{ font-size:clamp(2.2rem,8vw,3.2rem); }
+  .stat-slot-wrap{ height:clamp(2.6rem,9vw,3.5rem); }
+  .slot-digit{ font-size:clamp(2.2rem,8vw,3.2rem); height:clamp(2.6rem,9vw,3.5rem); }
+  .stat-block{ padding:2rem 1rem; }
+}
+
+/* ============================
+   PRODUITS
+============================ */
+#produits{
+  padding:6rem 0;
+  background:linear-gradient(to bottom,#fff,rgba(239,246,255,.25));
+}
+.p-header{text-align:center;max-width:36rem;margin:0 auto 4rem}
+.pc{border-radius:2rem;overflow:hidden;border:1px solid rgba(255,255,255,.8);
+    transition:all .45s;position:relative;padding:2rem}
+.pc:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(0,0,0,.12)}
+.pc-nat{background:linear-gradient(to bottom,#eff6ff,#dbeafe)}
+.pc-fra{background:linear-gradient(to bottom,#fff1f2,#fce7f3)}
+.pc-coc{background:linear-gradient(to bottom,#fffbeb,#fed7aa)}
+.p-badge{
+  position:absolute;top:1rem;left:1rem;
+  padding:.25rem .875rem;border-radius:9999px;
+  font-size:.62rem;font-weight:700;color:#fff;letter-spacing:.12em;
+}
+.pb-nat{background:#1d4ed8} .pb-fra{background:#e11d48} .pb-coc{background:#78350f}
+.p-img{height:15rem;display:flex;align-items:center;justify-content:center;margin:1.75rem 0 1rem}
+.p-img img{height:100%;width:auto;object-fit:contain;
+           filter:drop-shadow(0 10px 20px rgba(0,0,0,.15));transition:transform .45s}
+.pc:hover .p-img img{transform:scale(1.08)}
+.pn-nat{color:#1e40af} .pn-fra{color:#be123c} .pn-coc{color:#78350f}
+.pv-nat{font-size:1.1rem;font-weight:900;color:#1e40af}
+.pv-fra{font-size:1.1rem;font-weight:900;color:#be123c}
+.pv-coc{font-size:1.1rem;font-weight:900;color:#78350f}
+.prix-g{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1.25rem}
+.px-box{background:rgba(255,255,255,.75);border-radius:.875rem;padding:.75rem;
+        border:1px solid rgba(255,255,255,.9);text-align:center}
+.px-lbl{font-size:.65rem;color:#94a3b8;font-weight:500;margin-bottom:.15rem}
+.btn-nat{background:#1d4ed8;color:#fff} .btn-nat:hover{background:#1e40af}
+.btn-fra{background:#e11d48;color:#fff} .btn-fra:hover{background:#be123c}
+.btn-coc{background:#78350f;color:#fff} .btn-coc:hover{background:#92400e}
+
+/* ============================
+   TARIFS — section principale
+============================ */
+#tarifs{padding:6rem 0;background:#1d4ed8;position:relative;overflow:hidden;color:#fff}
+.t-bg{position:absolute;inset:0;opacity:.08}
+.t-bg svg{width:100%;height:100%}
+.t-header{text-align:center;max-width:36rem;margin:0 auto 3.5rem}
+.t-card{background:#fff;border-radius:1.25rem;padding:1.5rem;
+        box-shadow:0 8px 30px rgba(0,0,0,.15);margin-bottom:1.25rem}
+.t-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.t-sub{font-size:.7rem;color:#94a3b8;margin-top:.1rem}
+.t-price{font-size:2rem;font-weight:900;color:#1d4ed8}
+.t-price small{font-size:.85rem;font-weight:700}
+.t-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.t-tag{padding:.2rem .75rem;background:#eff6ff;color:#1d4ed8;
+       border-radius:9999px;font-size:.7rem;font-weight:700}
+.t-pack{background:linear-gradient(135deg,#78350f,#92400e);border-radius:1.25rem;
+        padding:1.5rem;color:#fff;margin-bottom:1.25rem}
+.t-img-wrap{background:#fff;border-radius:1.75rem;padding:1rem;
+            box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.t-img-wrap img{width:100%;border-radius:1.25rem;object-fit:cover;aspect-ratio:4/5}
+
+/* Sélecteurs de quantité dans les t-card */
+.qty-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.5rem 0;border-bottom:1px solid #e2e8f0;
+}
+.qty-row:last-child{border-bottom:none}
+.qty-label{font-weight:600;font-size:.9rem;color:#1e293b}
+.qty-controls{display:flex;align-items:center;gap:.75rem}
+.qty-btn{
+  width:32px;height:32px;border-radius:50%;border:1.5px solid #cbd5e1;
+  background:#fff;font-size:1.2rem;font-weight:bold;cursor:pointer;
+  color:#1d4ed8;transition:all .2s;display:flex;align-items:center;justify-content:center;
+  line-height:1;padding:0;
+}
+.qty-btn:hover{background:#eff6ff;border-color:#1d4ed8}
+.qty-num{
+  min-width:28px;text-align:center;font-weight:700;
+  font-size:1rem;color:#0f172a;
+}
+
+/* ============================
+   TUNNEL DE LIVRAISON (intégré dans #tarifs)
+============================ */
+.delivery-tunnel{
+  background:#fff;border-radius:1.25rem;padding:1.1rem 1.25rem;
+  box-shadow:0 8px 30px rgba(0,0,0,.15);margin-bottom:1.25rem;
+}
+.delivery-tunnel-title{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-weight:600;font-size:1rem;text-transform:none;
+  letter-spacing:.01em;margin-bottom:1.1rem;
+  display:flex;align-items:center;gap:.6rem;
+  background:linear-gradient(105deg,#1e3a8a 0%,#2563eb 40%,#38bdf8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+/* L'icône doit garder sa propre couleur (SVG stroke/fill) */
+.delivery-tunnel-title .step-icon-wrap{
+  flex-shrink:0;
+  -webkit-text-fill-color:initial;
+  display:flex;align-items:center;justify-content:center;
+}
+.t-name{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-weight:600;font-size:1rem;text-transform:none;
+  letter-spacing:.01em;
+  background:linear-gradient(105deg,#1e3a8a 0%,#2563eb 40%,#38bdf8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  display:inline-flex;align-items:center;gap:.6rem;
+}
+.t-name .step-icon-wrap{
+  -webkit-text-fill-color:initial;
+  flex-shrink:0;display:flex;align-items:center;
+}
+
+/* ── Icônes animées étapes ────────────────── */
+/* FileCheck2 — étape 1 */
+.icon-file-check{
+  width:18px;height:18px;stroke:#2563eb;fill:none;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+.icon-file-check .fc-check{
+  stroke-dasharray:12;stroke-dashoffset:12;
+  opacity:0;transition:stroke-dashoffset .4s ease-in-out,opacity .35s;
+}
+.t-name:hover .icon-file-check .fc-check,
+.delivery-tunnel-title:hover .icon-file-check .fc-check{
+  stroke-dashoffset:0;opacity:1;
+}
+
+/* MapPinPlus — étape 3 */
+.icon-map-pin{
+  width:18px;height:18px;stroke:#2563eb;fill:none;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:block;
+}
+.delivery-tunnel-title:hover .icon-map-pin,
+.t-name:hover .icon-map-pin{
+  transform:translateY(-4px);
+}
+.icon-map-pin .mp-vbar{
+  stroke-dasharray:8;stroke-dashoffset:8;opacity:0;
+  transition:stroke-dashoffset .2s .3s ease-in-out,opacity .15s .3s;
+}
+.icon-map-pin .mp-hbar{
+  stroke-dasharray:8;stroke-dashoffset:8;opacity:0;
+  transition:stroke-dashoffset .2s .55s ease-in-out,opacity .15s .55s;
+}
+.delivery-tunnel-title:hover .icon-map-pin .mp-vbar,
+.delivery-tunnel-title:hover .icon-map-pin .mp-hbar{
+  stroke-dashoffset:0;opacity:1;
+}
+
+/* ── Accordion Étape 2 ─────────────────── */
+.dt2-header{
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;user-select:none;margin-bottom:0;
+}
+.dt2-pills{
+  display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.65rem;
+}
+.dt2-pill{
+  display:flex;align-items:center;gap:.45rem;
+  background:#eff6ff;border:1.5px solid rgba(29,78,216,.25);
+  border-radius:10px;padding:.35rem .8rem;font-size:.82rem;
+  font-weight:600;color:#1d4ed8;letter-spacing:.01em;
+  cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s;
+  user-select:none;
+}
+.dt2-pill:hover{
+  background:#dbeafe;border-color:rgba(29,78,216,.45);
+  box-shadow:0 2px 8px rgba(29,78,216,.12);
+}
+.dt2-pill.filled span{font-weight:700;color:#0f172a}
+.dt2-pill.filled{background:#fff;border-color:#1d4ed8}
+
+/* Icône calendrier animée (CalendarCheck2) */
+.dt2-pill-cal-icon{
+  width:15px;height:15px;flex-shrink:0;color:#1d4ed8;
+}
+.dt2-pill-cal-icon .check-path{
+  stroke-dasharray:10;stroke-dashoffset:10;
+  transition:stroke-dashoffset .4s ease-in-out,opacity .4s;
+  opacity:0;
+}
+.dt2-pill.filled .dt2-pill-cal-icon .check-path{
+  stroke-dashoffset:0;opacity:1;
+}
+
+/* Icône horloge animée (Clock) */
+.dt2-pill-clk-icon{
+  width:15px;height:15px;flex-shrink:0;color:#1d4ed8;
+}
+.dt2-pill-clk-icon .hand-h,
+.dt2-pill-clk-icon .hand-m{
+  transform-origin:12px 12px;
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+}
+.dt2-pill.filled .dt2-pill-clk-icon .hand-h{transform:rotate(0deg)}
+.dt2-pill.filled .dt2-pill-clk-icon .hand-m{transform:rotate(90deg)}
+
+/* Chevron animé (ChevronDown) */
+.dt2-chevron-wrap{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);
+  border:1.5px solid rgba(29,78,216,.3);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;cursor:pointer;
+  box-shadow:0 2px 8px rgba(29,78,216,.12);
+  transition:box-shadow .2s,border-color .2s;
+}
+.dt2-chevron-wrap:hover{
+  border-color:#1d4ed8;box-shadow:0 4px 14px rgba(29,78,216,.22);
+}
+.dt2-chevron-wrap svg{
+  width:20px;height:20px;stroke:#1d4ed8;
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+.dt2-chevron-wrap.open svg{transform:rotate(180deg)}
+/* Bounce animation on hover */
+@keyframes chevron-bounce{
+  0%,100%{transform:translateY(0)}
+  40%{transform:translateY(3px)}
+}
+.dt2-chevron-wrap:hover svg:not(.rotating){
+  animation:chevron-bounce .5s ease-in-out;
+}
+
+.dt2-body{
+  overflow:hidden;max-height:0;
+  transition:max-height .42s cubic-bezier(.4,0,.2,1),opacity .32s;
+  opacity:0;
+}
+.dt2-body.open{max-height:900px;opacity:1;margin-top:.875rem}
+
+/* ── Calendrier premium ─────────────────── */
+.cal-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:.75rem;
+}
+.cal-day-name{
+  text-align:center;font-size:.58rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;
+  padding:.25rem 0;
+}
+.cal-cell{
+  aspect-ratio:1;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:.78rem;font-weight:500;
+  cursor:pointer;color:#475569;transition:all .18s;border:none;background:none;
+  font-family:inherit;
+}
+.cal-cell:hover:not(.cal-empty):not(.cal-past):not(.cal-selected){
+  background:#eff6ff;color:#1d4ed8;font-weight:600;
+}
+.cal-cell.cal-today{
+  background:#dbeafe;color:#1d4ed8;font-weight:700;
+}
+.cal-cell.cal-selected{
+  background:#1d4ed8!important;color:#fff!important;font-weight:700;
+  box-shadow:0 4px 12px rgba(29,78,216,.35);transform:scale(1.08);
+}
+.cal-cell.cal-past{
+  color:#d1d5db;cursor:default;
+}
+.cal-cell.cal-empty{cursor:default}
+
+/* Navigation mois */
+.cal-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:.625rem;
+}
+.cal-month-label{
+  font-size:.9rem;font-weight:800;color:#0f172a;letter-spacing:-.01em;
+}
+.cal-nav-btn{
+  width:30px;height:30px;border-radius:50%;border:1.5px solid #e2e8f0;
+  background:#fff;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;transition:all .18s;color:#475569;
+}
+.cal-nav-btn:hover{border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
+.cal-nav-btn svg{width:14px;height:14px;fill:currentColor}
+
+/* Sélecteur heure */
+.time-picker{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:.4rem;
+}
+.time-sep{
+  font-size:1.25rem;font-weight:900;color:#1d4ed8;text-align:center;
+  line-height:1;padding-bottom:3px;
+}
+.time-col{
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+}
+.time-label{
+  font-size:.58rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:#94a3b8;
+}
+.time-display{
+  width:100%;background:#f8fafc;border:1.5px solid rgba(29,78,216,.18);
+  border-radius:11px;padding:.5rem .4rem;text-align:center;
+  font-size:1.4rem;font-weight:800;color:#0f172a;line-height:1;
+  transition:all .2s;
+}
+.time-display:hover{border-color:#1d4ed8;background:#eff6ff}
+.time-arrows{display:flex;flex-direction:column;gap:3px;width:100%}
+.time-arrow{
+  width:100%;padding:.22rem;border-radius:7px;border:1.5px solid #e2e8f0;
+  background:#fff;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;color:#475569;transition:all .18s;
+}
+.time-arrow:hover{border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
+.time-arrow svg{width:12px;height:12px;fill:currentColor}
+
+/* Résumé date sélectionnée */
+.selected-date-card{
+  background:linear-gradient(105deg,rgba(29,78,216,.08),rgba(29,78,216,.03));
+  border-radius:14px;padding:.75rem 1rem;text-align:center;
+  border:1px solid rgba(29,78,216,.25);margin-bottom:1.25rem;
+}
+.selected-date-card .sdc-label{
+  font-size:.62rem;text-transform:uppercase;letter-spacing:2px;
+  color:#1d4ed8;font-weight:700;
+}
+.selected-date-card .sdc-value{
+  font-size:1rem;font-weight:600;margin-top:.25rem;color:#0f172a;
+}
+
+/* Carte Leaflet */
+.map-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;
+}
+.map-header-title{
+  font-weight:700;font-size:.78rem;text-transform:uppercase;
+  letter-spacing:.1em;color:#1d4ed8;display:flex;align-items:center;gap:.5rem;
+}
+.btn-locate{
+  background:linear-gradient(110deg,#1d4ed8,#1e40af);border:none;
+  padding:6px 14px;border-radius:40px;font-weight:600;color:#fff;cursor:pointer;
+  transition:.2s;font-size:.75rem;display:inline-flex;align-items:center;gap:5px;
+  box-shadow:0 3px 8px rgba(29,78,216,.2);
+}
+.btn-locate:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(29,78,216,.3)}
+#delivery-map{
+  width:100%;height:220px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(29,78,216,.2);margin-bottom:.75rem;
+}
+.delivery-address-input{
+  width:100%;min-height:58px;background:#f8fafc;
+  border:1.5px solid rgba(29,78,216,.2);border-radius:12px;
+  padding:.6rem .875rem;color:#1e293b;font-size:.875rem;resize:none;outline:none;
+  transition:.2s;font-family:inherit;
+}
+.delivery-address-input:focus{
+  border-color:#1d4ed8;background:#fff;box-shadow:0 0 0 3px rgba(29,78,216,.1);
+}
+
+/* Bouton WhatsApp unique (dynamique) */
+.whatsapp-order-btn{
+  width:100%;margin-top:1.25rem;
+  background:linear-gradient(95deg,#16a34a,#15803d);
+  border:none;padding:.9rem 1.5rem;border-radius:60px;
+  font-size:1rem;font-weight:800;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:.75rem;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 10px 20px -8px rgba(22,163,74,.5);
+  font-family:inherit;
+}
+.whatsapp-order-btn:hover:not(:disabled){
+  transform:translateY(-2px);background:linear-gradient(95deg,#15803d,#166534);
+  box-shadow:0 16px 28px -8px rgba(22,163,74,.55);
+}
+.whatsapp-order-btn:disabled{
+  opacity:.55;cursor:not-allowed;background:linear-gradient(95deg,#64748b,#475569);
+  box-shadow:none;
+}
+
+/* ============================
+   VALEURS
+============================ */
+#valeurs{padding:6rem 0;background:#fff;position:relative;overflow:hidden}
+.v-b1,.v-b2{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.v-b1{top:0;right:0;width:22rem;height:22rem;background:rgba(219,234,254,.35)}
+.v-b2{bottom:0;left:0;width:22rem;height:22rem;background:rgba(254,243,199,.25)}
+.v-img-outer{position:relative;display:inline-block}
+.v-img-frame{border-radius:24px;overflow:hidden;display:block}
+.v-im{width:100%;height:auto;display:block}
+.v-float{
+  position:absolute;top:20px;right:-20px;background:#fff;
+  padding:10px 15px;border-radius:16px;display:flex;align-items:center;
+  gap:10px;box-shadow:0 4px 15px rgba(0,0,0,.15);z-index:10;
+}
+.v-float-icon{
+  width:48px;height:48px;border-radius:50%;background:#1d4ed8;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.v-float-num{font-weight:900;color:#1d4ed8;line-height:1;font-size:1.1rem}
+.v-float-txt{font-size:.7rem;color:#94a3b8}
+.v-pill{
+  display:inline-block;padding:.5rem 1.25rem;
+  background:#eff6ff;border:1px solid #bfdbfe;border-radius:9999px;
+  font-size:.85rem;font-weight:700;color:#1d4ed8;margin-bottom:1.25rem;
+}
+.v-cards{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;padding-top:.75rem}
+.v-card{
+  background:#fff;border-radius:.875rem;padding:1rem;
+  border:1px solid #f1f5f9;transition:all .3s;
+}
+.v-card:hover{border-color:#bfdbfe;box-shadow:0 8px 24px rgba(29,78,216,.08)}
+.v-card-head{display:flex;align-items:center;gap:.375rem;margin-bottom:.25rem}
+.v-card-t{font-size:.85rem;font-weight:700;color:#0f172a}
+.v-card-d{font-size:.7rem;color:#94a3b8}
+
+/* ============================
+   COMMERCIAL
+============================ */
+#commercial{
+  padding:6rem 0;
+  background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#2563eb 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.cm-grid{position:absolute;inset:0;opacity:.08}
+.cm-grid svg{width:100%;height:100%}
+.cm-b1,.cm-b2{position:absolute;border-radius:50%;filter:blur(55px);pointer-events:none}
+.cm-b1{top:4rem;left:2rem;width:18rem;height:18rem;background:rgba(120,53,15,.25)}
+.cm-b2{bottom:4rem;right:2rem;width:18rem;height:18rem;background:rgba(59,130,246,.25)}
+.cm-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.5rem 1.25rem;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);border-radius:9999px;
+  font-size:.8rem;font-weight:600;margin-bottom:1.5rem;
+}
+.cm-dot{width:8px;height:8px;background:#fcd34d;border-radius:50%}
+.cm-h{font-size:clamp(2rem,4vw,3.25rem);font-weight:900;line-height:1.1;margin-bottom:1.25rem}
+.cm-acc{color:#fcd34d}
+.cm-desc{color:rgba(219,234,254,.9);font-size:1.05rem;line-height:1.7;margin-bottom:1.5rem}
+.cm-list{display:flex;flex-direction:column;gap:.875rem;margin-bottom:2rem}
+.cm-item{display:flex;align-items:flex-start;gap:.875rem}
+.cm-img-frame{position:absolute;inset:-1rem;background:rgba(120,53,15,.2);border-radius:2rem;transform:rotate(2deg)}
+.cm-img-wrap{
+  position:relative;background:rgba(255,255,255,.05);
+  border-radius:1.75rem;padding:1rem;border:1px solid rgba(255,255,255,.1);
+}
+.cm-img{border-radius:1.25rem;overflow:hidden;aspect-ratio:1/1}
+.cm-img img{width:100%;height:100%;object-fit:cover}
+
+/* ============================
+   CTA
+============================ */
+#cta{
+  padding:5rem 0;
+  background:linear-gradient(135deg,#78350f,#92400e);
+  text-align:center;position:relative;overflow:hidden;
+}
+#cta h2{font-size:clamp(1.5rem,3.5vw,2.5rem);font-weight:900;color:#fff;margin-bottom:1rem}
+#cta p{color:rgba(255,235,205,.85);font-size:1.05rem;margin-bottom:2.5rem;
+       max-width:36rem;margin-left:auto;margin-right:auto}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:.625rem;
+  padding:1rem 2.5rem;background:#fff;color:#78350f;
+  border-radius:9999px;font-weight:900;font-size:1rem;
+  transition:all .25s;text-decoration:none;
+  box-shadow:0 8px 30px rgba(0,0,0,.2);
+}
+.btn-cta:hover{background:#eff6ff;transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+
+/* ============================
+   FOOTER
+============================ */
+footer{background:#0f172a;color:#94a3b8;padding:4rem 0 2rem}
+.f-logo-name{font-size:1.3rem;font-weight:900;color:#fff;line-height:1}
+.f-logo-sub{font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#60a5fa}
+.f-desc{font-size:.85rem;line-height:1.7;color:#64748b;margin:1rem 0 1.5rem;max-width:19rem}
+.f-title{font-size:.72rem;font-weight:700;text-transform:uppercase;
+         letter-spacing:.15em;color:#fff;margin-bottom:1.1rem}
+.f-links{display:flex;flex-direction:column;gap:.625rem;font-size:.875rem}
+.f-links a{color:#64748b;transition:color .2s} .f-links a:hover{color:#60a5fa}
+.f-contact{display:flex;flex-direction:column;gap:.875rem;font-size:.875rem;margin-bottom:1.75rem}
+.f-ci{display:flex;align-items:center;gap:.625rem;color:#64748b}
+.f-ci a{color:#64748b;transition:color .2s} .f-ci a:hover{color:#60a5fa}
+.socials{display:flex;gap:.75rem}
+.sc{
+  width:38px;height:38px;border-radius:50%;background:#1e293b;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;flex-shrink:0;
+}
+.sc:hover{transform:scale(1.12)}
+.sc-fb:hover{background:#1877f2} .sc-tt:hover{background:#000} .sc-wa:hover{background:#16a34a}
+.sc svg{width:17px;height:17px;fill:#94a3b8;transition:fill .2s}
+.sc:hover svg{fill:#fff}
+.f-div{border:none;border-top:1px solid #1e293b;margin:2.5rem 0 1.5rem}
+.f-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.78rem}
+
+/* ============================
+   WHATSAPP FLOAT
+============================ */
+.wa-f{
+  position:fixed;bottom:1.5rem;left:1.5rem;z-index:200;
+  width:54px;height:54px;border-radius:50%;background:#22c55e;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(34,197,94,.5);transition:all .25s;
+}
+.wa-f:hover{background:#16a34a;transform:scale(1.1)}
+.wa-f svg{width:27px;height:27px;fill:#fff}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media(max-width:900px){
+  .grid2,.hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .grid3{grid-template-columns:1fr 1fr}
+  .stats-g,.grid4f{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .hero-img-outer{order:-1}
+  .nav-links,.btn-nav-d{display:none!important}
+  .burger{display:flex}
+  #hero{padding:6rem 0 3.5rem}
+  .t-img-wrap{display:none}
+}
+@media(max-width:600px){
+  .grid3,.grid4f{grid-template-columns:1fr}
+  .stats-g{grid-template-columns:1fr 1fr}
+  .v-cards,.prix-g{grid-template-columns:1fr 1fr}
+  .time-display{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-circle"><span class="logo-y">Y</span></div>
+      <div>
+        <div class="logo-brand">Ya'lait</div>
+        <div class="logo-sub">100% naturel</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#produits">Nos Produits</a>
+      <a href="#tarifs">Nos Tarifs</a>
+      <a href="#commercial">Commercial</a>
+      <a href="#valeurs">Nos Valeurs</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <a href="https://wa.me/237697181968?text=Bonjour%20Ya'lait%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener noreferrer"
+         class="btn btn-blue btn-nav-d" style="font-size:.83rem;padding:.6rem 1.4rem">
+        <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Commander
+      </a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div id="mob">
+  <a href="#produits" onclick="closeMob()">Nos Produits</a>
+  <a href="#tarifs" onclick="closeMob()">Nos Tarifs</a>
+  <a href="#commercial" onclick="closeMob()">Commercial</a>
+  <a href="#valeurs" onclick="closeMob()">Nos Valeurs</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="https://wa.me/237697181968?text=Bonjour%20Ya'lait%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener noreferrer"
+     class="btn btn-blue" style="margin-top:.5rem;justify-content:center">
+    Commander sur WhatsApp
+  </a>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-b1"></div><div class="hero-b2"></div>
+  <div class="hero-dots"></div>
+  <div class="wrap">
+    <div class="grid2 hero-inner">
+      <div class="au">
+        <div class="hero-pill">
+          <span class="hero-dot pulse2"></span> Yaoundé • Mimboman
+        </div>
+        <h1 style="font-size:clamp(2.2rem,5vw,3.75rem);font-weight:900;color:#0f172a;line-height:1.1;margin-bottom:1.5rem">
+          Naturellement bon,<br><span style="color:#1d4ed8">naturellement sain.</span>
+        </h1>
+        <p style="font-size:1.08rem;color:#475569;max-width:30rem;line-height:1.78;margin-bottom:2rem">
+          Découvrez nos yaourts <strong style="color:#1d4ed8">100% naturels</strong> aux saveurs
+          Nature, Fraise et Coco. Élaborés avec passion pour votre plaisir et votre santé.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2rem">
+          <a href="#tarifs" class="btn btn-blue">
+            <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Commander maintenant
+          </a>
+          <a href="#produits" class="btn btn-outline">Découvrir nos produits</a>
+        </div>
+        <div class="star-row">
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p style="font-size:.85rem;color:#64748b;margin-top:.35rem">
+          <strong style="color:#374151">Apprécié</strong> par nos clients à travers le Cameroun
+        </p>
+      </div>
+      <div class="hero-img-outer ar">
+        <div class="hero-img-glow"></div>
+        <div class="hero-img">
+          <img src="images/accueil.jpg" alt="YALAIT NATURE, FRAISE ET COCO">
+        </div>
+        <div class="hero-badge pulse2">
+          <span class="hero-badge-val">100%</span>
+          <span class="hero-badge-lbl">Naturel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS PREMIUM ══════════════ -->
+<section id="stats">
+  <div class="stats-ambient stats-ambient-1"></div>
+  <div class="stats-ambient stats-ambient-2"></div>
+  <div class="stats-scanline"></div>
+
+  <div class="stats-inner">
+
+    <!-- Stat 1 : 3 SAVEURS -->
+    <div class="stat-block" id="sb0">
+      <div class="stat-glow-overlay"></div>
+      <div class="stat-num">3</div>
+      <div class="stat-deco"></div>
+      <div class="stat-label">Saveurs<br>Gourmandes</div>
+    </div>
+
+    <!-- Stat 2 : 100% NATUREL (statique) -->
+    <div class="stat-block stat-hero" id="sb1">
+      <div class="stat-glow-overlay"></div>
+      <div class="stat-num slot-final">100%</div>
+      <div class="stat-deco"></div>
+      <div class="stat-label">100% naturel</div>
+    </div>
+
+    <!-- Stat 3 : 2 FORMATS -->
+    <div class="stat-block" id="sb2">
+      <div class="stat-glow-overlay"></div>
+      <div class="stat-num">2</div>
+      <div class="stat-deco"></div>
+      <div class="stat-label">Formats<br>Disponibles</div>
+    </div>
+
+    <!-- Stat 4 : 0 CONSERVATEURS -->
+    <div class="stat-block" id="sb3">
+      <div class="stat-glow-overlay"></div>
+      <div class="stat-num">0</div>
+      <div class="stat-deco"></div>
+      <div class="stat-label">Conservateurs</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ PRODUITS ══════════════ -->
+<section id="produits">
+  <div class="wrap">
+    <div class="p-header">
+      <div class="label">Nos Produits</div>
+      <h2 class="title">Trois saveurs, deux formats</h2>
+      <p class="subtitle">Disponible en <strong style="color:#1d4ed8">250 mL</strong> et <strong style="color:#1d4ed8">500 mL</strong> pour répondre à toutes vos envies.</p>
+    </div>
+    <div class="grid3">
+      <!-- Nature -->
+      <div class="pc pc-nat au">
+        <div class="p-badge pb-nat">NATURE</div>
+        <img src="images/NATURE.jpg" alt="YALAIT NATURE">
+        <h3 style="font-size:1.5rem;font-weight:900;text-align:center;margin-bottom:.375rem" class="pn-nat">Ya'lait Nature</h3>
+        <p style="text-align:center;color:#64748b;font-size:.875rem;margin-bottom:1.25rem">Le goût authentique du lait</p>
+        <div class="prix-g">
+          <div class="px-box"><div class="px-lbl">250 mL</div><div class="pv-nat">500 <small>FCFA</small></div></div>
+          <div class="px-box"><div class="px-lbl">500 mL</div><div class="pv-nat">1000 <small>FCFA</small></div></div>
+        </div>
+        <a href="#tarifs" class="btn btn-nat" style="width:100%;justify-content:center">
+          <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Commander
+        </a>
+      </div>
+      <!-- Fraise -->
+      <div class="pc pc-fra au" style="animation-delay:.1s">
+        <div class="p-badge pb-fra">FRAISE</div>
+        <img src="images/FRAISE.jpg" alt="YALAIT fraise">
+        <h3 style="font-size:1.5rem;font-weight:900;text-align:center;margin-bottom:.375rem" class="pn-fra">Ya'lait Fraise</h3>
+        <p style="text-align:center;color:#64748b;font-size:.875rem;margin-bottom:1.25rem">Saveur fraise gourmande</p>
+        <div class="prix-g">
+          <div class="px-box"><div class="px-lbl">250 mL</div><div class="pv-fra">500 <small>FCFA</small></div></div>
+          <div class="px-box"><div class="px-lbl">500 mL</div><div class="pv-fra">1000 <small>FCFA</small></div></div>
+        </div>
+        <a href="#tarifs" class="btn btn-fra" style="width:100%;justify-content:center">
+          <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Commander
+        </a>
+      </div>
+      <!-- Coco -->
+      <div class="pc pc-coc au" style="animation-delay:.2s">
+        <div class="p-badge pb-coc">COCO</div>
+        <img src="images/COCO.jpg" alt="YALAIT COCO">
+        <h3 style="font-size:1.5rem;font-weight:900;text-align:center;margin-bottom:.375rem" class="pn-coc">Ya'lait Coco</h3>
+        <p style="text-align:center;color:#64748b;font-size:.875rem;margin-bottom:1.25rem">L'exotisme de la noix de coco</p>
+        <div class="prix-g">
+          <div class="px-box"><div class="px-lbl">250 mL</div><div class="pv-coc">500 <small>FCFA</small></div></div>
+          <div class="px-box"><div class="px-lbl">500 mL</div><div class="pv-coc">1000 <small>FCFA</small></div></div>
+        </div>
+        <a href="#tarifs" class="btn btn-coc" style="width:100%;justify-content:center">
+          <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Commander
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TARIFS ══════════════ -->
+<section id="tarifs">
+  <div class="t-bg">
+    <svg xmlns="http://www.w3.org/2000/svg"><defs>
+      <pattern id="c1" x="0" y="0" width="64" height="64" patternUnits="userSpaceOnUse">
+        <circle cx="32" cy="32" r="22" stroke="white" fill="none" stroke-width="1"/>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#c1)"/>
+    </svg>
+  </div>
+  <div class="wrap" style="position:relative">
+    <div class="t-header">
+      <div class="label" style="color:#93c5fd">Nos Tarifs</div>
+      <h2 class="title" style="color:#fff">Commandez en ligne</h2>
+      <p style="color:rgba(219,234,254,.85);font-size:1.05rem">Sélectionnez vos produits, planifiez la livraison, et commandez directement sur WhatsApp.</p>
+    </div>
+
+    <div class="grid2" style="max-width:980px;margin:0 auto;align-items:start">
+      <!-- Colonne gauche : image tarifs -->
+      <div class="t-img-wrap al">
+        <img src="images/flyer-tarifs.jpg" alt="TARIF">
+      </div>
+
+      <!-- Colonne droite : tunnel de commande complet -->
+      <div class="ar">
+
+        <!-- ÉTAPE 1 : Sélection produits -->
+        <div class="t-card">
+          <div class="t-row" style="margin-bottom:.75rem">
+            <div>
+              <div class="t-name">
+                <span class="step-icon-wrap">
+                  <svg class="icon-file-check" viewBox="0 0 24 24">
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                    <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/>
+                    <path class="fc-check" d="m3 15 2 2 4-4"/>
+                  </svg>
+                </span>
+                Étape 1 — Vos produits
+              </div>
+            </div>
+          </div>
+
+          <!-- Les Minis 250ml -->
+          <div style="margin-bottom:1rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+              <span style="font-weight:700;font-size:.82rem;color:#1d4ed8;text-transform:uppercase;letter-spacing:.08em">Les Minis — 250 mL</span>
+              <span style="font-size:1.25rem;font-weight:900;color:#1d4ed8">500 <small style="font-size:.75rem;font-weight:700">FCFA</small></span>
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Nature</span>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('250_nature',-1)">−</button>
+                <span class="qty-num" id="qty_250_nature">0</span>
+                <button class="qty-btn" onclick="changeQty('250_nature',1)">+</button>
+              </div>
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Fraise</span>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('250_fraise',-1)">−</button>
+                <span class="qty-num" id="qty_250_fraise">0</span>
+                <button class="qty-btn" onclick="changeQty('250_fraise',1)">+</button>
+              </div>
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Coco</span>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('250_coco',-1)">−</button>
+                <span class="qty-num" id="qty_250_coco">0</span>
+                <button class="qty-btn" onclick="changeQty('250_coco',1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Les Bigs 500ml -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+              <span style="font-weight:700;font-size:.82rem;color:#1d4ed8;text-transform:uppercase;letter-spacing:.08em">Les Bigs — 500 mL</span>
+              <span style="font-size:1.25rem;font-weight:900;color:#1d4ed8">1000 <small style="font-size:.75rem;font-weight:700">FCFA</small></span>
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Nature</span>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('500_nature',-1)">−</button>
+                <span class="qty-num" id="qty_500_nature">0</span>
+                <button class="qty-btn" onclick="changeQty('500_nature',1)">+</button>
+              </div>
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Fraise</span>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('500_fraise',-1)">−</button>
+                <span class="qty-num" id="qty_500_fraise">0</span>
+                <button class="qty-btn" onclick="changeQty('500_fraise',1)">+</button>
+              </div>
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Coco</span>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('500_coco',-1)">−</button>
+                <span class="qty-num" id="qty_500_coco">0</span>
+                <button class="qty-btn" onclick="changeQty('500_coco',1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pack info -->
+        <div class="t-pack">
+          <div style="font-weight:700;font-size:.83rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Packs disponibles</div>
+          <p style="font-size:.875rem;color:rgba(255,235,205,.85)">Des packs de 12 et 24 bouteilles à prix réduits ! Contactez-nous.</p>
+        </div>
+
+        <!-- ÉTAPE 2 : Planification livraison -->
+        <div class="delivery-tunnel" id="step2Box">
+
+          <!-- En-tête cliquable -->
+          <div class="dt2-header" id="dt2Toggle">
+            <div class="delivery-tunnel-title" style="margin-bottom:0">
+              <span class="step-icon-wrap">
+                <svg style="width:18px;height:18px;stroke:#2563eb;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="12" x2="12" y2="6"/>
+                  <line x1="12" y1="12" x2="16" y2="12"/>
+                </svg>
+              </span>
+              Étape 2 — Date &amp; heure de livraison
+            </div>
+            <!-- Chevron animé ChevronDown -->
+            <div class="dt2-chevron-wrap" id="dt2Chevron">
+              <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Pills résumé cliquables (toujours visibles) -->
+          <div class="dt2-pills" id="dt2Pills">
+            <!-- Pill date avec CalendarCheck2 animé -->
+            <div class="dt2-pill" id="pillDateWrap">
+              <svg class="dt2-pill-cal-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M8 2v4"/>
+                <path d="M16 2v4"/>
+                <path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/>
+                <path d="M3 10h18"/>
+                <path class="check-path" d="m16 20 2 2 4-4"/>
+              </svg>
+              <span id="pillDate">JJ / MM / AA</span>
+            </div>
+            <!-- Pill heure avec Clock animé -->
+            <div class="dt2-pill" id="pillTimeWrap">
+              <svg class="dt2-pill-clk-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <line class="hand-h" x1="12" y1="12" x2="12" y2="6"/>
+                <line class="hand-m" x1="12" y1="12" x2="16" y2="12"/>
+              </svg>
+              <span id="pillTime">HH : MM</span>
+            </div>
+          </div>
+
+          <!-- Corps accordion -->
+          <div class="dt2-body" id="dt2Body">
+
+            <!-- CALENDRIER -->
+            <div class="cal-nav">
+              <button class="cal-nav-btn" id="calPrev" aria-label="Mois précédent">
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              <div class="cal-month-label" id="calMonthLabel">Juin 2026</div>
+              <button class="cal-nav-btn" id="calNext" aria-label="Mois suivant">
+                <svg viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+
+            <!-- SÉLECTEUR HEURE -->
+            <div style="background:#f8fafc;border-radius:14px;padding:.75rem;border:1px solid rgba(29,78,216,.12);margin-bottom:.75rem">
+              <div style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:.625rem;text-align:center">Heure de livraison</div>
+              <div class="time-picker">
+                <div class="time-col">
+                  <div class="time-label">Heure</div>
+                  <div class="time-arrows">
+                    <button class="time-arrow" id="hrUp"><svg viewBox="0 0 24 24"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>
+                  </div>
+                  <div class="time-display" id="hrDisplay">12</div>
+                  <div class="time-arrows">
+                    <button class="time-arrow" id="hrDown"><svg viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+                  </div>
+                </div>
+                <div class="time-sep">:</div>
+                <div class="time-col">
+                  <div class="time-label">Minutes</div>
+                  <div class="time-arrows">
+                    <button class="time-arrow" id="minUp"><svg viewBox="0 0 24 24"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>
+                  </div>
+                  <div class="time-display" id="minDisplay">00</div>
+                  <div class="time-arrows">
+                    <button class="time-arrow" id="minDown"><svg viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Résumé date -->
+            <div class="selected-date-card">
+              <div class="sdc-label">Livraison programmée</div>
+              <div class="sdc-value" id="selectedDate">—</div>
+            </div>
+
+          </div><!-- /dt2-body -->
+        </div>
+
+        <!-- ÉTAPE 3 : Lieu de livraison -->
+        <div class="delivery-tunnel">
+          <div class="delivery-tunnel-title">
+            <span class="step-icon-wrap">
+              <svg class="icon-map-pin" viewBox="0 0 24 24">
+                <path d="M19.914 11.105A7.298 7.298 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738"/>
+                <circle cx="12" cy="10" r="3"/>
+                <path class="mp-hbar" d="M16 18h6"/>
+                <path class="mp-vbar" d="M19 15v6"/>
+              </svg>
+            </span>
+            Étape 3 — Lieu de livraison
+          </div>
+          <div class="map-header">
+            <div class="map-header-title">Déposez l'épingle sur la carte</div>
+            <button class="btn-locate" id="locateBtn">
+              <svg style="width:13px;height:13px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Ma position
+            </button>
+          </div>
+          <div id="delivery-map"></div>
+          <textarea id="deliveryAddress" class="delivery-address-input" placeholder="Saisissez ou modifiez l'adresse complète (ex: Carrefour Bastos, Yaoundé)">Carrefour Bastos, Yaoundé</textarea>
+        </div>
+
+        <!-- BOUTON WHATSAPP UNIQUE DYNAMIQUE -->
+        <button class="whatsapp-order-btn" id="whatsappOrderBtn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span id="whatsappBtnText">Sélectionnez vos produits</span>
+        </button>
+
+      </div><!-- /.ar -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ COMMERCIAL ══════════════ -->
+<section id="commercial">
+  <div class="cm-grid"><svg xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g1" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width=".8"/></pattern></defs><rect width="100%" height="100%" fill="url(#g1)"/></svg></div>
+  <div class="cm-b1"></div><div class="cm-b2"></div>
+  <div class="wrap" style="position:relative">
+    <div class="grid2">
+      <div class="al">
+        <div class="cm-pill"><span class="cm-dot pulse2"></span> Opportunité de carrière</div>
+        <h2 class="cm-h">Devenir <span class="cm-acc">commercial</span> chez Ya'lait,<span style="display:block;margin-top:.2rem">c'est possible !</span></h2>
+        <p class="cm-desc">Rejoignez une équipe dynamique et passionnée. Nous recherchons des commerciaux motivés pour faire rayonner Ya'lait à travers tout le Cameroun.</p>
+        <div class="cm-list">
+          <div class="cm-item"><svg style="width:20px;height:20px;fill:#fcd34d;flex-shrink:0;margin-top:2px" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg><span style="color:#fff;line-height:1.55">Revenus attractifs et commissions motivantes</span></div>
+          <div class="cm-item"><svg style="width:20px;height:20px;fill:#fcd34d;flex-shrink:0;margin-top:2px" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg><span style="color:#fff;line-height:1.55">Formation et accompagnement personnalisé</span></div>
+          <div class="cm-item"><svg style="width:20px;height:20px;fill:#fcd34d;flex-shrink:0;margin-top:2px" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg><span style="color:#fff;line-height:1.55">Équipe jeune, dynamique et bienveillante</span></div>
+          <div class="cm-item"><svg style="width:20px;height:20px;fill:#fcd34d;flex-shrink:0;margin-top:2px" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg><span style="color:#fff;line-height:1.55">Évolution rapide selon vos performances</span></div>
+        </div>
+        <a href="https://wa.me/237697181968?text=Bonjour%20Ya'lait%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20pour%20devenir%20commercial." target="_blank" rel="noopener noreferrer" class="btn btn-brown">
+          <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Je postule maintenant
+        </a>
+      </div>
+      <div class="ar" style="position:relative">
+        <div class="cm-img-frame"></div>
+        <div class="cm-img-wrap"><img src="images/flyer-commercial.jpg" alt="Commercial"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ VALEURS ══════════════ -->
+<section id="valeurs">
+  <div class="v-b1"></div><div class="v-b2"></div>
+  <div class="wrap" style="position:relative">
+    <div class="tcenter" style="max-width:36rem;margin:0 auto 4rem">
+      <div class="label">Nos Valeurs</div>
+      <h2 class="title">Le naturel, notre force</h2>
+    </div>
+    <div class="grid2" style="max-width:1100px;margin:0 auto;gap:4rem">
+      <div class="v-img-outer al">
+        <div class="v-img-frame"><img class="v-im" src="images/Prairie.png" alt="prairie"></div>
+        <div class="v-float float">
+          <div class="v-float-icon">
+            <svg style="width:26px;height:26px;fill:#fff;flex-shrink:0" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
+          </div>
+          <div>
+            <div class="v-float-num">100%</div>
+            <div class="v-float-txt">Naturel certifié</div>
+          </div>
+        </div>
+      </div>
+      <div class="ar">
+        <div class="v-pill">Notre engagement</div>
+        <h3 style="font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:#0f172a;line-height:1.2;margin-bottom:1.25rem">
+          Du naturel dans chaque goutte, <span style="color:#1d4ed8">du local dans chaque bouteille.</span>
+        </h3>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.78;margin-bottom:1.25rem">
+          Chez <strong style="color:#1d4ed8">Ya'lait</strong>, nous croyons profondément que la nature offre
+          ce qu'il y a de meilleur. Nous sélectionnons avec soin nos ingrédients auprès de producteurs locaux camerounais.
+        </p>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.78;margin-bottom:2rem">
+          Chaque bouteille raconte une histoire : celle d'un savoir-faire authentique, d'une terre généreuse
+          et d'un engagement sincère pour le bien-être.
+          <em style="font-weight:600;color:#1d4ed8">Boire Ya'lait, c'est célébrer ce que la nature a de plus pur.</em>
+        </p>
+        <div class="v-cards">
+          <div class="v-card"><div class="v-card-head"><span class="v-card-t">Sans additifs</span><svg style="width:15px;height:15px;fill:#1d4ed8;flex-shrink:0" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg></div><div class="v-card-d">Aucun conservateur</div></div>
+          <div class="v-card"><div class="v-card-head"><span class="v-card-t">Production locale</span><svg style="width:15px;height:15px;fill:#1d4ed8;flex-shrink:0" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg></div><div class="v-card-d">Made in Cameroun</div></div>
+          <div class="v-card"><div class="v-card-head"><span class="v-card-t">Riche en bienfaits</span><svg style="width:15px;height:15px;fill:#1d4ed8;flex-shrink:0" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg></div><div class="v-card-d">Protéines naturelles</div></div>
+          <div class="v-card"><div class="v-card-head"><span class="v-card-t">Fait avec amour</span><svg style="width:15px;height:15px;fill:#1d4ed8;flex-shrink:0" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .493.084.964.238 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.917 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg></div><div class="v-card-d">Artisanat passionné</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section id="cta">
+  <div class="wrap">
+    <h2>Une envie de Ya'lait ? Faites-vous livrer !</h2>
+    <p>Commandez en quelques clics et recevez nos délicieux yaourts directement chez vous à Yaoundé.</p>
+    <a href="#tarifs" class="btn-cta">
+      <svg style="width:20px;height:20px;fill:#16a34a;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Commander sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="grid4f" style="margin-bottom:3rem">
+      <div>
+        <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:1rem">
+          <div class="logo-circle" style="width:40px;height:40px"><span class="logo-y">Y</span></div>
+          <div><div class="f-logo-name">Ya'lait</div><div class="f-logo-sub">100% naturel</div></div>
+        </div>
+        <p class="f-desc">Naturellement bon, naturellement sain. Nos yaourts 100% naturels sont élaborés avec amour au Cameroun.</p>
+        <a href="https://wa.me/237697181968?text=Bonjour%20Ya'lait%2C%20j'aimerais%20avoir%20plus%20d'informations." target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="font-size:.875rem;padding:.625rem 1.4rem">
+          <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Nous contacter
+        </a>
+      </div>
+      <div>
+        <div class="f-title">Nos Produits</div>
+        <div class="f-links">
+          <a href="#produits">Ya'lait Nature</a>
+          <a href="#produits">Ya'lait Fraise</a>
+          <a href="#produits">Ya'lait Coco</a>
+          <a href="#tarifs">Packs livrables</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-title">Navigation</div>
+        <div class="f-links">
+          <a href="#produits">Nos Produits</a>
+          <a href="#tarifs">Nos Tarifs</a>
+          <a href="#commercial">Devenir Commercial</a>
+          <a href="#valeurs">Nos Valeurs</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-title">Contact</div>
+        <div class="f-contact">
+          <div class="f-ci">
+            <svg style="width:15px;height:15px;fill:#22c55e;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <a href="https://wa.me/237697181968" target="_blank" rel="noopener noreferrer">+237 697 181 968</a>
+          </div>
+          <div class="f-ci">
+            <svg style="width:15px;height:15px;stroke:#60a5fa;flex-shrink:0" fill="none" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Yaoundé — Mimboman
+          </div>
+        </div>
+        <div class="f-title">Suivez-nous</div>
+        <div class="socials">
+          <a href="https://www.facebook.com/share/19DTq8aEV7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="sc sc-fb"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://www.tiktok.com/@yalait?_r=1&_t=ZS-96XfaRzro8K" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="sc sc-tt"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></a>
+          <a href="https://wa.me/237697181968" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="sc sc-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <hr class="f-div"/>
+    <div class="f-bot" style="flex-direction:column;gap:1rem">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;width:100%">
+        <span>© 2026 Ya'lait. Tous droits réservés.</span>
+        <span style="font-style:italic">Naturellement bon, naturellement sain.</span>
+      </div>
+      <div style="width:100%;border-top:1px solid #1e293b;padding-top:1rem;font-size:.72rem;color:#475569;line-height:1.85;text-align:center">
+        <p style="margin-bottom:.35rem"><strong style="color:#64748b">Groupe d'Initiative Commune des Jeunes Producteurs de Yaourt YA'LAIT</strong></p>
+        <p style="margin-bottom:.25rem">Récépissé N° 062/2025/MINADER/SG/DRADER-CE/DDADER-MFDI/SDRCOOP/GIC</p>
+        <p style="margin-bottom:.25rem">Siège : Yaoundé, Mimboman</p>
+        <p style="margin-bottom:.25rem">Téléphones : <a href="tel:+237697181968" style="color:#60a5fa">+237 697 181 968</a> / <a href="tel:+237657605369" style="color:#60a5fa">+237 657 605 369</a></p>
+        <p>Email : <a href="mailto:yalait269@gmail.com" style="color:#60a5fa">yalait269@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton WhatsApp flottant -->
+<a href="https://wa.me/237697181968?text=Bonjour%20Ya'lait%2C%20j'aimerais%20avoir%20plus%20d'informations." target="_blank" rel="noopener noreferrer" class="wa-f" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<!-- Scripts Swiper + Leaflet -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+// ══════════════════════════════════════════
+// PANIER — état des quantités
+// ══════════════════════════════════════════
+var panier = {
+  '250_nature': 0, '250_fraise': 0, '250_coco': 0,
+  '500_nature': 0, '500_fraise': 0, '500_coco': 0
+};
+var deliveryData = {
+  address: 'Carrefour Bastos, Yaoundé',
+  day: 'Lundi', date: 1, month: 'Janvier',
+  year: new Date().getFullYear(), hour: '12', minute: '00'
+};
+
+function changeQty(key, delta) {
+  var val = (panier[key] || 0) + delta;
+  if (val < 0) val = 0;
+  panier[key] = val;
+  var el = document.getElementById('qty_' + key);
+  if (el) el.textContent = val;
+  updateWhatsAppBtn();
+}
+
+function getTotalItems() {
+  return Object.values(panier).reduce(function(s, v){ return s + v; }, 0);
+}
+
+function updateWhatsAppBtn() {
+  var btn = document.getElementById('whatsappOrderBtn');
+  var txt = document.getElementById('whatsappBtnText');
+  if (!btn || !txt) return;
+  var total = getTotalItems();
+  if (total === 0) {
+    btn.disabled = true;
+    txt.textContent = 'Sélectionnez vos produits';
+  } else {
+    btn.disabled = false;
+    txt.textContent = 'Commandez directement sur WhatsApp (' + total + ' produit' + (total > 1 ? 's' : '') + ')';
+  }
+}
+
+function buildWhatsAppMessage() {
+  var items250 = [], items500 = [];
+  if (panier['250_nature'] > 0) items250.push('- Nature : ' + panier['250_nature']);
+  if (panier['250_fraise'] > 0) items250.push('- Fraise : ' + panier['250_fraise']);
+  if (panier['250_coco']   > 0) items250.push('- Coco : '   + panier['250_coco']);
+  if (panier['500_nature'] > 0) items500.push('- Nature : ' + panier['500_nature']);
+  if (panier['500_fraise'] > 0) items500.push('- Fraise : ' + panier['500_fraise']);
+  if (panier['500_coco']   > 0) items500.push('- Coco : '   + panier['500_coco']);
+
+  var dateStr  = deliveryData.day + ' ' + deliveryData.date + ' ' + deliveryData.month + ' ' + deliveryData.year;
+  var heureStr = deliveryData.hour + 'h' + deliveryData.minute;
+  var adresse  = (document.getElementById('deliveryAddress') || {}).value || deliveryData.address;
+
+  var msg = '';
+  msg += "Bonjour *Ya'lait*, je souhaite être livré, voici mon bon de commande.\n";
+  msg += "\n💙❤️🤎\n";
+  msg += "*YA'LAIT — BON DE COMMANDE*\n\n";
+
+  if (items250.length > 0) {
+    msg += '*Les Minis (250 mL — 500 FCFA/u) :*\n' + items250.join('\n') + '\n\n';
+  }
+  if (items500.length > 0) {
+    msg += '*Les Bigs (500 mL — 1000 FCFA/u) :*\n' + items500.join('\n') + '\n\n';
+  }
+
+  msg += '*Total produits :* ' + getTotalItems() + '\n\n';
+  msg += '*Date de livraison souhaitée :* ' + dateStr + '\n';
+  msg += '*Heure souhaitée :* ' + heureStr + '\n';
+  msg += '*Adresse de livraison :* ' + adresse.trim() + '\n\n';
+  msg += "Merci de confirmer ma commande s'il vous plait.";
+
+  return encodeURIComponent(msg);
+}
+
+document.getElementById('whatsappOrderBtn').addEventListener('click', function() {
+  if (getTotalItems() === 0) return;
+  deliveryData.address = document.getElementById('deliveryAddress').value;
+  window.open('https://wa.me/237697181968?text=' + buildWhatsAppMessage(), '_blank');
+});
+
+// ══════════════════════════════════════════
+// CALENDRIER PREMIUM (remplace les roulettes)
+// ══════════════════════════════════════════
+var moisL = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+var joursAbr = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+var jours = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+
+// Etat calendrier
+var calDate = new Date();
+calDate.setDate(calDate.getDate() + 1); // demain par défaut
+var calViewYear = calDate.getFullYear();
+var calViewMonth = calDate.getMonth();
+
+// Etat heure
+var selHour = 12, selMin = 0;
+
+function getDayName(d) {
+  // JS: 0=Dim,1=Lun,...6=Sam → transformer en Lun=0
+  var jsDay = d.getDay();
+  var idx = (jsDay === 0) ? 6 : jsDay - 1;
+  return jours[idx];
+}
+
+function buildCalendar() {
+  var grid = document.getElementById('calGrid');
+  var label = document.getElementById('calMonthLabel');
+  if (!grid || !label) return;
+
+  label.textContent = moisL[calViewMonth] + ' ' + calViewYear;
+
+  var html = '';
+  // En-têtes jours
+  joursAbr.forEach(function(d) {
+    html += '<div class="cal-day-name">' + d + '</div>';
+  });
+
+  var firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+  // Convertir dimanche=0 en lundi=0
+  var startOffset = (firstDay === 0) ? 6 : firstDay - 1;
+  var daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+  var today = new Date(); today.setHours(0,0,0,0);
+
+  // Cellules vides
+  for (var i = 0; i < startOffset; i++) {
+    html += '<div class="cal-cell cal-empty"></div>';
+  }
+
+  for (var d = 1; d <= daysInMonth; d++) {
+    var cellDate = new Date(calViewYear, calViewMonth, d);
+    cellDate.setHours(0,0,0,0);
+    var cls = 'cal-cell';
+    if (cellDate < today) cls += ' cal-past';
+    else if (cellDate.getTime() === today.getTime()) cls += ' cal-today';
+    // Selected?
+    if (calDate && cellDate.getFullYear() === calDate.getFullYear() &&
+        cellDate.getMonth() === calDate.getMonth() &&
+        cellDate.getDate() === calDate.getDate()) {
+      cls += ' cal-selected';
+    }
+    html += '<button class="' + cls + '" data-d="' + d + '">' + d + '</button>';
+  }
+
+  grid.innerHTML = html;
+
+  // Events
+  grid.querySelectorAll('.cal-cell:not(.cal-past):not(.cal-empty)').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var day = parseInt(this.getAttribute('data-d'));
+      calDate = new Date(calViewYear, calViewMonth, day);
+      buildCalendar();
+      updateDeliveryDisplay();
+    });
+  });
+}
+
+function updateDeliveryDisplay() {
+  deliveryData.day    = getDayName(calDate);
+  deliveryData.date   = calDate.getDate();
+  deliveryData.month  = moisL[calDate.getMonth()];
+  deliveryData.year   = calDate.getFullYear();
+  deliveryData.hour   = String(selHour).padStart(2,'0');
+  deliveryData.minute = String(selMin).padStart(2,'0');
+
+  var el = document.getElementById('selectedDate');
+  if (el) el.textContent = deliveryData.day + ' ' + deliveryData.date + ' ' + deliveryData.month + ' ' + deliveryData.year + ' à ' + deliveryData.hour + 'h' + deliveryData.minute;
+
+  var hrEl = document.getElementById('hrDisplay');
+  var minEl = document.getElementById('minDisplay');
+  if (hrEl) hrEl.textContent = deliveryData.hour;
+  if (minEl) minEl.textContent = deliveryData.minute;
+
+  // Mise à jour des pills
+  var d = calDate;
+  var dd = String(d.getDate()).padStart(2,'0');
+  var mm = String(d.getMonth()+1).padStart(2,'0');
+  var aa = String(d.getFullYear()).slice(-2);
+  var pDate = document.getElementById('pillDate');
+  var pTime = document.getElementById('pillTime');
+  var pDateWrap = document.getElementById('pillDateWrap');
+  var pTimeWrap = document.getElementById('pillTimeWrap');
+  if (pDate) pDate.textContent = dd + ' / ' + mm + ' / ' + aa;
+  if (pTime) pTime.textContent = deliveryData.hour + ' : ' + deliveryData.minute;
+  // Marquer les pills comme "remplies" (gras + icône animée)
+  if (pDateWrap) pDateWrap.classList.add('filled');
+  if (pTimeWrap) pTimeWrap.classList.add('filled');
+}
+
+// ── Accordion étape 2 ──────────────────
+(function(){
+  var body    = document.getElementById('dt2Body');
+  var chevron = document.getElementById('dt2Chevron');
+  if (!body || !chevron) return;
+
+  function toggleAccordion() {
+    var isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chevron.classList.toggle('open', !isOpen);
+  }
+
+  // Clic sur l'en-tête (titre + chevron)
+  var toggle = document.getElementById('dt2Toggle');
+  if (toggle) toggle.addEventListener('click', toggleAccordion);
+
+  // Clic directement sur chaque pill
+  ['pillDateWrap','pillTimeWrap'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', toggleAccordion);
+  });
+})();
+
+// Navigation mois
+document.getElementById('calPrev').addEventListener('click', function() {
+  calViewMonth--;
+  if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+  buildCalendar();
+});
+document.getElementById('calNext').addEventListener('click', function() {
+  calViewMonth++;
+  if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+  buildCalendar();
+});
+
+// Contrôles heure
+document.getElementById('hrUp').addEventListener('click', function() {
+  selHour = (selHour + 1) % 24; updateDeliveryDisplay();
+});
+document.getElementById('hrDown').addEventListener('click', function() {
+  selHour = (selHour - 1 + 24) % 24; updateDeliveryDisplay();
+});
+document.getElementById('minUp').addEventListener('click', function() {
+  selMin = (selMin + 5) % 60; updateDeliveryDisplay();
+});
+document.getElementById('minDown').addEventListener('click', function() {
+  selMin = (selMin - 5 + 60) % 60; updateDeliveryDisplay();
+});
+
+// Init
+buildCalendar();
+updateDeliveryDisplay();
+
+// ══════════════════════════════════════════
+// CARTE LEAFLET
+// ══════════════════════════════════════════
+var defLat = 3.8480, defLng = 11.5021;
+var lmap = L.map('delivery-map').setView([defLat, defLng], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
+}).addTo(lmap);
+var lmarker = L.marker([defLat, defLng], { draggable: true }).addTo(lmap);
+
+function reverseGeo(lat, lng) {
+  fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=fr')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var addr = d.display_name || ('Lat: ' + lat.toFixed(5) + ', Lng: ' + lng.toFixed(5));
+      var ta = document.getElementById('deliveryAddress');
+      if (ta) ta.value = addr;
+      deliveryData.address = addr;
+    })
+    .catch(function(){
+      var fb = 'Lat: ' + lat.toFixed(5) + ', Lng: ' + lng.toFixed(5);
+      var ta = document.getElementById('deliveryAddress');
+      if (ta) ta.value = fb;
+      deliveryData.address = fb;
+    });
+}
+
+lmarker.on('dragend', function() {
+  var p = lmarker.getLatLng();
+  reverseGeo(p.lat, p.lng);
+});
+lmap.on('click', function(e) {
+  lmarker.setLatLng(e.latlng);
+  reverseGeo(e.latlng.lat, e.latlng.lng);
+});
+
+document.getElementById('locateBtn').addEventListener('click', function() {
+  if (!navigator.geolocation) return alert('Géolocalisation non supportée');
+  navigator.geolocation.getCurrentPosition(function(pos) {
+    lmap.setView([pos.coords.latitude, pos.coords.longitude], 17);
+    lmarker.setLatLng([pos.coords.latitude, pos.coords.longitude]);
+    reverseGeo(pos.coords.latitude, pos.coords.longitude);
+  }, function() { alert('Position inaccessible.'); });
+});
+
+var ta = document.getElementById('deliveryAddress');
+if (ta) ta.addEventListener('input', function(e) { deliveryData.address = e.target.value; });
+
+setTimeout(function() { reverseGeo(defLat, defLng); }, 500);
+
+// ══════════════════════════════════════════
+// NAV + SCROLL + BURGER
+// ══════════════════════════════════════════
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+var burger = document.getElementById('burger');
+var mob    = document.getElementById('mob');
+burger.addEventListener('click', function(){ mob.classList.toggle('open'); });
+function closeMob(){ mob.classList.remove('open'); }
+document.addEventListener('click', function(e) {
+  if (!burger.contains(e.target) && !mob.contains(e.target)) mob.classList.remove('open');
+});
+
+// ══════════════════════════════════════════
+// STATS PREMIUM — Animation GSAP + Slot Machine
+// ══════════════════════════════════════════
+(function initStatsAnimation() {
+  var blocks = [
+    document.getElementById('sb0'),
+    document.getElementById('sb1'),
+    document.getElementById('sb2'),
+    document.getElementById('sb3')
+  ];
+  if (blocks.some(function(b){ return !b; })) return;
+
+  var slotEl   = document.getElementById('statSlot');
+  var digits   = slotEl ? slotEl.querySelectorAll('.slot-digit') : [];
+  var digitH   = 0; // hauteur d'un slot-digit, calculée dynamiquement
+
+  // Retire stat-hero au départ pour que l'anim démarre propre
+  blocks[1].classList.remove('stat-hero');
+
+  // ── Utilitaire : activer / désactiver un bloc (hors sb1 héros)
+  function activateBlock(idx) {
+    blocks.forEach(function(b, i) {
+      if (i === 1) return; // bloc héros géré séparément
+      var overlay = b.querySelector('.stat-glow-overlay');
+      var numEl   = b.querySelector('.stat-num');
+      var decoEl  = b.querySelector('.stat-deco');
+      var lblEl   = b.querySelector('.stat-label');
+
+      if (i === idx) {
+        b.classList.add('active');
+        gsap.to(overlay, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+        gsap.to(numEl,   {
+          textShadow: '0 0 20px rgba(147,197,253,0.85),0 0 50px rgba(56,189,248,0.55)',
+          duration: 0.3
+        });
+        gsap.to(decoEl, { width: 48, boxShadow: '0 0 8px rgba(56,189,248,0.7)', duration: 0.3, ease: 'back.out(1.5)' });
+        gsap.to(lblEl,  { color: 'rgba(147,197,253,0.9)', duration: 0.3 });
+        gsap.fromTo(b, { scale: 1 }, { scale: 1.025, yoyo: true, repeat: 1, duration: 0.18, ease: 'power1.inOut' });
+      } else {
+        b.classList.remove('active');
+        gsap.to(overlay, { opacity: 0, duration: 0.3 });
+        gsap.to(numEl,   { textShadow: '0 0 0px rgba(147,197,253,0)', duration: 0.25 });
+        gsap.to(decoEl, { width: 28, boxShadow: 'none', duration: 0.25 });
+        gsap.to(lblEl,  { color: 'rgba(219,234,254,0.75)', duration: 0.25 });
+      }
+    });
+  }
+
+  // ── Slot machine : défile vers l'index digitIdx avec effet rouleau
+  function slotGoTo(digitIdx, onComplete) {
+    if (!slotEl || digits.length === 0) { if(onComplete) onComplete(); return; }
+    digitH = digits[0].getBoundingClientRect().height || 72;
+    var targetY = -digitIdx * digitH;
+
+    // Effet "rebond" façon slot machine : dépasse légèrement puis revient
+    gsap.to(slotEl, {
+      y: targetY - 10,
+      duration: 0.18,
+      ease: 'power2.in',
+      onComplete: function() {
+        gsap.to(slotEl, {
+          y: targetY,
+          duration: 0.22,
+          ease: 'back.out(2)',
+          onComplete: onComplete
+        });
+      }
+    });
+  }
+
+  // ── Séquence principale
+  // Ordre des digits dans le HTML : 0=3, 1=100, 2=2, 3=0, 4=100%
+  // Séquence de défilement : affiche 3 (idx0) → 100 (idx1) → 2 (idx2) → 0 (idx3) → 100% (idx4)
+  // En synchronisation avec le glow des blocs externes : sb0, sb1 flash, sb2, sb3, puis sb1 final
+
+  function runSequence() {
+    // Positions initiales : slot sur le chiffre 3 (idx 0), blocs à l'état neutre
+    digitH = digits[0] ? digits[0].getBoundingClientRect().height || 72 : 72;
+    gsap.set(slotEl, { y: 0 }); // commence sur "3"
+
+    // STEP 1 : sb0 actif (3 SAVEURS), slot affiche "3"
+    var t = 0;
+    setTimeout(function() {
+      activateBlock(0);
+      // Allume aussi le glow du bloc sb1 (slot est sur "3", mais c'est sb1 qui porte le slot)
+      var ov1 = blocks[1].querySelector('.stat-glow-overlay');
+      gsap.to(ov1, { opacity: 0.4, duration: 0.3 });
+    }, t);
+
+    // STEP 2 : glisse vers "100" (idx 1) → flash rapide sb1, reste inactif
+    t += 620;
+    setTimeout(function() {
+      activateBlock(-1); // désactive tous les non-héros
+      slotGoTo(1, null);
+      var ov1 = blocks[1].querySelector('.stat-glow-overlay');
+      gsap.to(ov1, { opacity: 0.55, duration: 0.3 });
+    }, t);
+
+    // STEP 3 : glisse vers "2" (idx 2) → sb2 actif
+    t += 500;
+    setTimeout(function() {
+      slotGoTo(2, null);
+      activateBlock(2);
+    }, t);
+
+    // STEP 4 : glisse vers "0" (idx 3) → sb3 actif
+    t += 600;
+    setTimeout(function() {
+      slotGoTo(3, null);
+      activateBlock(3);
+    }, t);
+
+    // STEP 5 : retour sur "100%" (idx 4) → état héros final
+    t += 650;
+    setTimeout(function() {
+      activateBlock(-1); // reset tous
+
+      // Accélération de slot machine : fait un tour rapide avant de s'arrêter
+      var digitHh = digits[0] ? digits[0].getBoundingClientRect().height || 72 : 72;
+      // Monte d'abord très vite vers le bas (fausse la direction) puis redescend sur 100%
+      gsap.to(slotEl, {
+        y: -2 * digitHh,
+        duration: 0.12,
+        ease: 'power3.in',
+        onComplete: function() {
+          gsap.to(slotEl, {
+            y: -4 * digitHh, // index 4 = 100%
+            duration: 0.55,
+            ease: 'expo.out',
+            onComplete: finalState
+          });
+        }
+      });
+    }, t);
+  }
+
+  // ── État final : 100% NATUREL verrouillé avec animations permanentes
+  function finalState() {
+    blocks[1].classList.add('stat-hero');
+
+    var overlay = blocks[1].querySelector('.stat-glow-overlay');
+    var decoEl  = blocks[1].querySelector('.stat-deco');
+    var lblEl   = blocks[1].querySelector('.stat-label');
+    var finalDigit = slotEl.querySelector('.slot-final');
+
+    // Glow overlay fort
+    gsap.to(overlay, { opacity: 1, duration: 0.4 });
+
+    // Deco bar premium
+    gsap.to(decoEl, {
+      width: 64,
+      duration: 0.5,
+      ease: 'back.out(1.5)'
+    });
+
+    // Label couleur finale
+    gsap.to(lblEl, { color: '#93c5fd', duration: 0.4 });
+
+    // Micro-bounce du bloc
+    gsap.fromTo(blocks[1],
+      { scale: 1 },
+      { scale: 1.04, yoyo: true, repeat: 1, duration: 0.22, ease: 'back.out(2)' }
+    );
+
+    // Zoom pulse infini sur le slot final
+    if (finalDigit) {
+      gsap.to(finalDigit, {
+        scale: 1.07,
+        repeat: -1,
+        yoyo: true,
+        duration: 1.7,
+        ease: 'sine.inOut',
+        delay: 0.4
+      });
+    }
+
+    // Scanline qui pulse
+    var scanline = document.querySelector('.stats-scanline');
+    if (scanline) {
+      gsap.to(scanline, {
+        opacity: 0.5,
+        repeat: -1,
+        yoyo: true,
+        duration: 1.8,
+        ease: 'sine.inOut'
+      });
+    }
+  }
+
+  // ── IntersectionObserver : déclenche quand visible
+  var statsSection = document.getElementById('stats');
+  var animPlayed = false;
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !animPlayed) {
+        animPlayed = true;
+        gsap.fromTo(blocks,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1, y: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power2.out',
+            onComplete: function() { setTimeout(runSequence, 180); }
+          }
+        );
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  gsap.set(blocks, { opacity: 0, y: 28 });
+  observer.observe(statsSection);
+})();
+
+// ── Animation fadeUp/fadeLeft/fadeRight via IntersectionObserver ──
+var io = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) e.target.style.animationPlayState = 'running';
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.au,.al,.ar').forEach(function(el) {
+  el.style.animationPlayState = 'paused';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
